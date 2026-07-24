@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAISY TECH — Building the Future with AI, Software & Innovation</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="FAISY TECH is a futuristic technology enterprise founded by Faisy Khan, delivering next-generation AI solutions, high-performance software engineering, web & mobile applications, and enterprise cloud infrastructure.">
+    <meta name="keywords" content="FAISY TECH, Faisy Khan, Artificial Intelligence, Software Development, Flutter, Web Development, Cybersecurity, Cloud Engineering, Enterprise Software">
+    <meta name="author" content="FAISY TECH - Faisy Khan">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://faisytech.com/">
+    <meta property="og:title" content="FAISY TECH — Next-Gen AI & Software Solutions">
+    <meta property="og:description" content="Building the Future with AI, Software & Innovation. Enterprise-grade engineering for multi-million dollar digital transformations.">
+    <meta property="og:image" content="pic1.jpg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            50: '#f0f4ff',
+                            100: '#e0e9fe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            800: '#1e40af',
+                            900: '#0f172a',
+                            950: '#030712'
+                        },
+                        neon: {
+                            cyan: '#00f3ff',
+                            purple: '#a855f7',
+                            emerald: '#10b981',
+                            pink: '#ec4899',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js CDN for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism primitives */
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Glowing Gradients */
+        .gradient-text {
+            background: linear-gradient(135deg, #00f3ff 0%, #3b82f6 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-alt {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(168, 85, 247, 0.2));
+            padding: 1px;
+        }
+
+        /* Background Particle Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Scrollbar aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Ambient floating light orbs */
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.25;
+            pointer-events: none;
+            animation: pulse-orb 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-orb {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.2; }
+            100% { transform: scale(1.2) translate(20px, -20px); opacity: 0.35; }
+        }
+
+        /* Cursor Glow effect */
+        .glow-hover {
+            position: relative;
+            overflow: hidden;
+        }
+        .glow-hover::before {
+            content: '';
+            position: absolute;
+            top: var(--y, 0px);
+            left: var(--x, 0px);
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .glow-hover:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white dark:bg-slate-950 dark:text-slate-100 bg-slate-50 text-slate-900 transition-colors duration-300">
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 transition-opacity duration-700">
+        <div class="relative flex items-center justify-center">
+            <div class="w-20 h-20 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
+            <div class="absolute w-12 h-12 border-4 border-purple-500/20 border-b-purple-500 rounded-full animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+            <i class="fa-solid fa-microchip text-blue-400 text-xl animate-pulse"></i>
+        </div>
+        <h2 class="mt-6 text-xl font-bold tracking-widest text-white uppercase font-mono">FAISY TECH</h2>
+        <p class="mt-2 text-xs text-slate-400 tracking-wider font-mono" id="preloader-status">INITIALIZING SYSTEM ARCHITECTURE...</p>
+    </div>
+
+    <!-- Ambient Glowing Background Elements -->
+    <div class="ambient-orb w-[500px] h-[500px] bg-blue-600 top-10 -left-40"></div>
+    <div class="ambient-orb w-[600px] h-[600px] bg-purple-600 top-[40%] -right-40" style="animation-delay: -3s;"></div>
+    <div class="ambient-orb w-[450px] h-[450px] bg-cyan-500 bottom-20 left-1/3" style="animation-delay: -5s;"></div>
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between shadow-2xl relative">
+                
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-purple-600 p-0.5 shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 text-lg">F</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-black text-xl tracking-tight text-white flex items-center">
+                            FAISY<span class="text-blue-500 ml-0.5">TECH</span>
+                        </span>
+                        <span class="text-[9px] text-slate-400 tracking-widest uppercase font-mono -mt-1">ENTERPRISE AI</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <div class="hidden lg:flex items-center space-x-1 font-medium text-sm text-slate-300">
+                    <a href="#home" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Home</a>
+                    <a href="#about" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">About & Founder</a>
+                    
+                    <!-- Mega Menu Trigger for Services -->
+                    <div class="relative group">
+                        <button class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all flex items-center gap-1">
+                            Services <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+
+                        <!-- Mega Menu Dropdown -->
+                        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[680px] glass-panel rounded-2xl p-6 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-slate-700/50 grid grid-cols-2 gap-4">
+                            <a href="#services" class="flex items-start gap-3 p-3 rounded-xl hover:bg-blue-500/10 transition-colors">
+                                <div class="p-2 rounded-lg bg-blue-500/20 text-blue-400"><i class="fa-solid fa-brain text-lg"></i></div>
+                                <div>
+                                    <div class="font-semibold text-white text-sm">AI Solutions & ML</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Neural networks, LLM integrations & automation</div>
+                                </div>
+                            </a>
+                            <a href="#services" class="flex items-start gap-3 p-3 rounded-xl hover:bg-purple-500/10 transition-colors">
+                                <div class="p-2 rounded-lg bg-purple-500/20 text-purple-400"><i class="fa-solid fa-code text-lg"></i></div>
+                                <div>
+                                    <div class="font-semibold text-white text-sm">Custom Software</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">High performance enterprise backend architectures</div>
+                                </div>
+                            </a>
+                            <a href="#services" class="flex items-start gap-3 p-3 rounded-xl hover:bg-cyan-500/10 transition-colors">
+                                <div class="p-2 rounded-lg bg-cyan-500/20 text-cyan-400"><i class="fa-solid fa-mobile-screen text-lg"></i></div>
+                                <div>
+                                    <div class="font-semibold text-white text-sm">Flutter & Mobile Dev</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Cross-platform iOS & Android mobile applications</div>
+                                </div>
+                            </a>
+                            <a href="#services" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-500/10 transition-colors">
+                                <div class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400"><i class="fa-solid fa-shield-halved text-lg"></i></div>
+                                <div>
+                                    <div class="font-semibold text-white text-sm">Cybersecurity Audit</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Penetration testing & zero-trust security infrastructure</div>
+                                </div>
+                            </a>
+                            <div class="col-span-2 pt-2 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                                <span>16+ Specializations offered enterprise-wide</span>
+                                <a href="#services" class="text-blue-400 hover:underline flex items-center gap-1">View All Services <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#projects" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Projects</a>
+                    <a href="#team" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Team</a>
+                    <a href="#stack" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Tech Stack</a>
+                    <a href="#careers" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Careers</a>
+                    <a href="#stats" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Stats</a>
+                    <a href="#contact" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/50 transition-all">Contact</a>
+                </div>
+
+                <!-- Action Controls (Search, Theme Toggle, CTA) -->
+                <div class="flex items-center space-x-3">
+                    
+                    <!-- Search Button -->
+                    <button onclick="toggleSearchModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors flex items-center gap-2 text-xs font-mono" title="Global Search (Ctrl+K)">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span class="hidden md:inline bg-slate-800 border border-slate-700 px-1.5 py-0.5 rounded text-[10px] text-slate-400">⌘K</span>
+                    </button>
+
+                    <!-- Dark / Light Theme Switcher -->
+                    <button onclick="toggleTheme()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors" title="Toggle Dark/Light Mode">
+                        <i id="theme-icon" class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <!-- Contact/Start CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-white bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 rounded-xl hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0">
+                        Start Project
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto px-4 mt-2">
+            <div class="glass-panel rounded-2xl p-6 space-y-3 flex flex-col text-sm font-medium border border-slate-800">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">About Founder</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Services</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Projects Showcase</a>
+                <a href="#team" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Team Structure</a>
+                <a href="#stack" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Technology Stack</a>
+                <a href="#careers" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Careers & Vacancies</a>
+                <a href="#stats" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Analytics & Growth</a>
+                <a href="#blog" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">Insights & Blog</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="py-2 hover:text-blue-400">FAQ</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2 text-blue-400 font-semibold">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Text -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    
+                    <!-- Live Status Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-mono border border-blue-500/30 text-blue-300">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+                        <span>FAISY TECH ENTERPRISE PLATFORM v4.2 LIVE</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-blue-400"></i>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-none text-white">
+                        Building the <br>
+                        <span class="gradient-text">Future with AI,</span><br>
+                        Software & Innovation
+                    </h1>
+
+                    <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        FAISY TECH is a global technology powerhouse delivering enterprise AI agents, high-performance web systems, multi-platform Flutter apps, and military-grade cloud security infrastructure.
+                    </p>
+
+                    <!-- CTA Group -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-purple-600 text-white font-semibold text-sm shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 transform hover:-translate-y-1 transition-all flex items-center gap-2">
+                            <span>Start Your Project</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#projects" class="px-8 py-4 rounded-xl glass-panel text-white font-semibold text-sm border border-slate-700 hover:border-slate-500 transform hover:-translate-y-1 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-cubes text-blue-400"></i>
+                            <span>View Portfolio</span>
+                        </a>
+
+                        <a href="#contact" class="px-5 py-4 rounded-xl glass-panel text-slate-300 hover:text-white font-medium text-sm border border-slate-800 hover:bg-slate-800/50 transition-all">
+                            Contact Us
+                        </a>
+                    </div>
+
+                    <!-- Company Highlights Mini Grid -->
+                    <div class="pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl font-bold text-white font-mono">$300,000+</div>
+                            <div class="text-xs text-slate-400">Valuation Benchmark</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-blue-400 font-mono">99.98%</div>
+                            <div class="text-xs text-slate-400">System Reliability</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-purple-400 font-mono">16+</div>
+                            <div class="text-xs text-slate-400">Tech Services</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Developer Live Code Execution Terminal -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-slate-700/60 shadow-2xl relative group">
+                        
+                        <!-- Terminal Bar -->
+                        <div class="bg-slate-900/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-terminal text-[10px] text-blue-400"></i>
+                                faisy_tech_core_ai.py
+                            </span>
+                            <span class="text-[10px] bg-blue-500/10 text-blue-400 font-mono px-2 py-0.5 rounded border border-blue-500/20">PYTHON 3.12</span>
+                        </div>
+
+                        <!-- Live Terminal Code Body -->
+                        <div class="p-6 font-mono text-xs text-slate-300 space-y-3 leading-relaxed overflow-x-auto bg-slate-950/80">
+                            <div><span class="text-purple-400">import</span> <span class="text-white">faisy_tech</span> <span class="text-purple-400">as</span> <span class="text-white">ft</span></div>
+                            <div><span class="text-purple-400">from</span> <span class="text-white">faisy_ai</span> <span class="text-purple-400">import</span> <span class="text-yellow-300">EnterpriseNeuralAgent</span></div>
+                            <br>
+                            <div><span class="text-slate-500"># Initializing enterprise intelligence pipeline</span></div>
+                            <div><span class="text-blue-400">system</span> = ft.<span class="text-yellow-300">SystemArchitecture</span>(</div>
+                            <div class="pl-4"><span class="text-cyan-300">company</span>=<span class="text-emerald-400">"FAISY TECH"</span>,</div>
+                            <div class="pl-4"><span class="text-cyan-300">founder</span>=<span class="text-emerald-400">"Faisy Khan"</span>,</div>
+                            <div class="pl-4"><span class="text-cyan-300">valuation_usd</span>=<span class="text-purple-300">300000</span>,</div>
+                            <div class="pl-4"><span class="text-cyan-300">status</span>=<span class="text-emerald-400">"OPERATIONAL"</span></div>
+                            <div>)</div>
+                            <br>
+                            <div><span class="text-blue-400">agent</span> = <span class="text-yellow-300">EnterpriseNeuralAgent</span>(model=<span class="text-emerald-400">"GPT-4o-Turbo"</span>)</div>
+                            <div><span class="text-blue-400">status</span> = agent.<span class="text-yellow-300">deploy_global_solution</span>()</div>
+                            <br>
+                            <div class="text-emerald-400 flex items-center gap-2 pt-2 border-t border-slate-800/80">
+                                <i class="fa-solid fa-check text-xs"></i>
+                                <span>[SUCCESS] FAISY TECH Neural Mesh Operational across 24 global edge nodes.</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Terminal Footer -->
+                        <div class="bg-slate-900/80 px-4 py-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle text-[8px] text-emerald-400 animate-pulse"></i> Latency: 12ms</span>
+                            <span>Memory: 1.2 GB / 64 GB</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-blue-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-blue-500/20">Executive Leadership</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Behind FAISY TECH</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Driven by a vision to redefine digital potential through software engineering rigor and artificial intelligence.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Founder Card / Image -->
+                <div class="lg:col-span-5">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                        <div class="relative glass-panel rounded-3xl overflow-hidden p-3 border border-slate-700">
+                            <img src="pic1.jpg" onerror="this.src='https://placehold.co/600x700/0f172a/3b82f6?text=Faisy+Khan+CEO'" alt="Faisy Khan - Founder & CEO" class="w-full h-[420px] object-cover rounded-2xl filter contrast-105">
+                            
+                            <div class="p-4 bg-slate-950/90 rounded-xl mt-3 border border-slate-800">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h3 class="text-lg font-bold text-white">Faisy Khan</h3>
+                                        <p class="text-xs text-blue-400 font-mono">Founder & CEO, FAISY TECH</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <a href="mailto:faisykhan1122@gmail.com" class="p-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500 hover:text-white transition-all" title="Email Founder Direct">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </a>
+                                        <a href="https://wa.me/923465586643" target="_blank" class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all" title="WhatsApp Direct">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Founder Profile Bio Text & Interests -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glass-panel p-8 rounded-2xl border border-slate-800 space-y-4">
+                        <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <i class="fa-solid fa-user-astronaut text-blue-400"></i>
+                            About the Founder & Chief Executive
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Faisy Khan is a passionate software engineering student, AI enthusiast, entrepreneur, and technology founder. With a relentless drive for innovation, he established FAISY TECH to architect state-of-the-art digital products, high-throughput cloud architectures, cross-platform mobile solutions, and cybersecurity safeguards.
+                        </p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Faisy enjoys tackling complex algorithmic challenges, engineering automated pipelines, building full-stack web applications, designing intuitive user experiences, and exploring frontier technologies that shape the global tech economy.
+                        </p>
+                    </div>
+
+                    <!-- Founder Interests & Specializations Spectrum -->
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-semibold text-slate-300 font-mono uppercase tracking-wider">Core Domain Specializations</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-blue-500/10 border border-blue-500/30 text-blue-300"><i class="fa-solid fa-code text-blue-400 mr-1.5"></i>Software Engineering</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-purple-500/10 border border-purple-500/30 text-purple-300"><i class="fa-solid fa-brain text-purple-400 mr-1.5"></i>Artificial Intelligence</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/10 border border-emerald-500/30 text-emerald-300"><i class="fa-solid fa-shield text-emerald-400 mr-1.5"></i>Cybersecurity</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500/10 border border-cyan-500/30 text-cyan-300"><i class="fa-solid fa-laptop-code text-cyan-400 mr-1.5"></i>Web Development</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-amber-500/10 border border-amber-500/30 text-amber-300"><i class="fa-solid fa-mobile text-amber-400 mr-1.5"></i>Mobile Development</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-pink-500/10 border border-pink-500/30 text-pink-300"><i class="fa-solid fa-palette text-pink-400 mr-1.5"></i>UI/UX Product Design</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-indigo-500/10 border border-indigo-500/30 text-indigo-300"><i class="fa-solid fa-briefcase text-indigo-400 mr-1.5"></i>Tech Entrepreneurship</span>
+                            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-teal-500/10 border border-teal-500/30 text-teal-300"><i class="fa-solid fa-gears text-teal-400 mr-1.5"></i>Automation Systems</span>
+                        </div>
+                    </div>
+
+                    <!-- Founder Quote -->
+                    <div class="p-4 rounded-xl bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-l-4 border-blue-500 text-xs italic text-slate-300">
+                        "Technology is at its best when it solves real enterprise challenges seamlessly. Our mission at FAISY TECH is to transform abstract ideas into scalable, production-grade solutions."
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 relative z-10 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-purple-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-purple-500/20">Capabilities & Solutions</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">16 Comprehensive Services</h2>
+                <p class="text-slate-400 text-sm sm:text-base">End-to-end engineering excellence crafted for scaling businesses, startups, and global enterprises.</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Service 1 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-4 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Custom Software Dev</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Bespoke software systems built with high efficiency architectures designed to match exact business needs.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-blue-400 flex items-center justify-between">
+                        <span>Python, C++, Java</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-4 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">AI Solutions</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Generative AI, custom LLM integrations, predictive analytics, and automated decision engines.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-purple-400 flex items-center justify-between">
+                        <span>OpenAI, PyTorch, LangChain</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl mb-4 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Web Development</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Fast, SEO-optimized web applications with modern micro-frontends and SSR frameworks.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-cyan-400 flex items-center justify-between">
+                        <span>Next.js, React, Tailwind</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Mobile App Dev</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Native Swift, Kotlin, and high-performance cross-platform mobile apps for iOS & Android.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-emerald-400 flex items-center justify-between">
+                        <span>iOS, Android, React Native</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-500 group-hover:text-white transition-all">
+                            <i class="fa-brands fa-flutter"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Flutter Development</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Single codebase Flutter applications with 60fps native performance across Web, Mobile, and Desktop.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-teal-400 flex items-center justify-between">
+                        <span>Flutter, Dart, Provider</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-4 group-hover:bg-indigo-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-building-user"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Enterprise Software</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Scalable ERP, CRM, and internal workflows designed for heavy multi-user environments.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-indigo-400 flex items-center justify-between">
+                        <span>Microservices, Java, Go</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-xl mb-4 group-hover:bg-sky-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Cloud Solutions</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Cloud native architecture deployment, AWS/Azure multi-region clustering and serverless backends.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-sky-400 flex items-center justify-between">
+                        <span>AWS, GCP, Azure</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-4 group-hover:bg-red-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Cybersecurity</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Threat assessment, code auditing, vulnerability penetration tests, and data encryption protocols.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-red-400 flex items-center justify-between">
+                        <span>Zero Trust, Auth0, SOC2</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-4 group-hover:bg-pink-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">UI/UX Design</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">User-centric interface design, wireframing, high-fidelity interactive prototypes, and design systems.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-pink-400 flex items-center justify-between">
+                        <span>Figma, Framer, Storybook</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 10 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-4 group-hover:bg-amber-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">API Development</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">RESTful & GraphQL API gateway engineering with high bandwidth, low latency rate-limiting.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-amber-400 flex items-center justify-between">
+                        <span>FastAPI, Express, GraphQL</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 11 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-infinity"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">DevOps & CI/CD</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Automated deployment pipelines, container orchestration, zero-downtime rolling updates.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-emerald-400 flex items-center justify-between">
+                        <span>Docker, Kubernetes, Actions</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 12 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-xl mb-4 group-hover:bg-rose-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Automation Systems</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Robotic process automation (RPA), scraping engines, and data pipeline ETL automations.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-rose-400 flex items-center justify-between">
+                        <span>Selenium, Celery, Airflow</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 13 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-300 flex items-center justify-center text-xl mb-4 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Machine Learning</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Computer vision models, natural language processing (NLP), recommendation engines.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-purple-300 flex items-center justify-between">
+                        <span>TensorFlow, OpenCV, Scikit</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 14 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-300 flex items-center justify-center text-xl mb-4 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Database Design</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Relational and NoSQL database query tuning, schema modeling, clustering, and sharding.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-cyan-300 flex items-center justify-between">
+                        <span>PostgreSQL, MongoDB, Redis</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 15 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-yellow-400 flex items-center justify-center text-xl mb-4 group-hover:bg-yellow-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Technical Consulting</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Strategic tech roadmap planning, code quality reviews, and legacy platform modernization.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-yellow-400 flex items-center justify-between">
+                        <span>Architecture & Audit</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Service 16 -->
+                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-300 flex items-center justify-center text-xl mb-4 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Maintenance & Support</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">24/7 SLA site availability monitoring, security patching, and automated backup operations.</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-blue-300 flex items-center justify-between">
+                        <span>SLA 99.9% Uptime</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-cyan-500/20">Featured Work</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Innovation Portfolio</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Explore flagship engineering projects delivered by FAISY TECH across key modern technology domains.</p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12" id="portfolio-filters">
+                <button onclick="filterProjects('all')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel border border-blue-500 text-white bg-blue-500/20">All Projects</button>
+                <button onclick="filterProjects('ai')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">AI & ML</button>
+                <button onclick="filterProjects('web')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Web Systems</button>
+                <button onclick="filterProjects('mobile')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Mobile Apps</button>
+                <button onclick="filterProjects('cyber')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Cybersecurity</button>
+                <button onclick="filterProjects('cloud')" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Cloud Infrastructure</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1 (pic1.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="ai">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic1.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/3b82f6?text=NeuralAI+Core'" alt="Aether AI Neural Core" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-purple-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">AI & ML</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">AetherAI Neural Engine</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Enterprise LLM orchestration framework for automated document intelligence, natural language querying, and real-time inference.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Python</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">FastAPI</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">PyTorch</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">OpenAI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 12 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('AetherAI Neural Engine')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 (pic2.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="web">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic2.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/10b981?text=Fintech+Portal'" alt="OmniBank Fintech Portal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-blue-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">Web Systems</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">OmniBank Global Portal</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Multi-currency web platform built for instant international liquidity transfer with real-time analytics dashboard.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Next.js</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">TypeScript</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Tailwind</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 16 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('OmniBank Portal')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 (pic3.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="mobile">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic3.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/a855f7?text=Flutter+Pulse+App'" alt="Pulse Mobile App" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-teal-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">Mobile Apps</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">Pulse Fitness Flutter Suite</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Cross-platform health tracking application with live wearable sync, custom offline storage, and biometric analytics.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Flutter</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Dart</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Firebase</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">GraphQL</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 8 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('Pulse Fitness App')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 (pic4.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="cyber">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic4.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/ef4444?text=CyberVault+Shield'" alt="CyberVault Shield" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-red-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">Cybersecurity</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">CyberVault Zero-Trust Guard</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Continuous vulnerability detection suite offering automated intrusion prevention, token encryption, and threat logging.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Python</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Docker</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Rust</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Kubernetes</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 14 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('CyberVault Shield')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 (pic5.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="cloud">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic5.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/0284c7?text=CloudMesh+Engine'" alt="CloudMesh Engine" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-sky-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">Cloud</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">CloudMesh Multi-Region Mesh</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Automated infrastructure-as-code orchestration engine managing multi-cloud Kubernetes clusters with auto-scaling resilience.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">AWS</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Terraform</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Kubernetes</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">Go</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 10 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('CloudMesh Multi-Region')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 (pic6.jpg) -->
+                <div class="project-card glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group" data-category="ai">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="pic6.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/f59e0b?text=VisionAI+Analytics'" alt="VisionAI Analytics" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 bg-amber-500/80 text-white font-mono text-[10px] px-2.5 py-1 rounded-full backdrop-blur-md">AI & ML</span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">VisionAI Industrial Inspector</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">High-speed computer vision pipeline detecting manufacturing defects in video streams with sub-10ms processing latencies.</p>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">OpenCV</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">TensorFlow</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">C++</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">FastAPI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs font-mono border-t border-slate-800/60 mt-4">
+                        <span class="text-slate-500">Timeline: 18 Weeks</span>
+                        <div class="flex gap-2">
+                            <button onclick="openDemoModal('VisionAI Inspector')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all">Demo</button>
+                            <button onclick="openDemoModal('GitHub Source')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition-all"><i class="fa-brands fa-github"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-24 relative z-10 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-emerald-500/20">Human Intelligence</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Full Software Engineering Team</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Meet the cross-disciplinary team powering FAISY TECH’s enterprise software and AI operations.</p>
+            </div>
+
+            <!-- Department Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12" id="team-filters">
+                <button onclick="filterTeam('all')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel border border-blue-500 text-white bg-blue-500/20">All Departments</button>
+                <button onclick="filterTeam('leadership')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Leadership & PM</button>
+                <button onclick="filterTeam('engineering')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Software Engineers</button>
+                <button onclick="filterTeam('ai')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">AI & Data</button>
+                <button onclick="filterTeam('security')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Cyber & DevOps</button>
+                <button onclick="filterTeam('design')" class="team-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-medium glass-panel text-slate-400 hover:text-white">Design & Quality</button>
+            </div>
+
+            <!-- Team Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Team Member 1 (CEO Faisy Khan) -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="leadership">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic1.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/3b82f6?text=Faisy+Khan'" alt="Faisy Khan" class="w-full h-48 object-cover rounded-xl filter contrast-105">
+                            <span class="absolute bottom-2 left-2 bg-emerald-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Active Leader
+                            </span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Faisy Khan</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Founder & CEO</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Software Architecture, Enterprise Strategy, AI Innovation.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Leadership</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">AI Architecture</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: Founder</span>
+                            <a href="mailto:faisykhan1122@gmail.com" class="text-blue-400 hover:text-blue-300"><i class="fa-solid fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="leadership">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic2.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/a855f7?text=Sarah+Jenkins'" alt="Sarah Jenkins" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-blue-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">Available</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Sarah Jenkins</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Senior Project Manager</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Agile Scrum, Sprint Planning, Client Relationship Management.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Scrum</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Jira</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 7+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-brands fa-linkedin"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="engineering">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic3.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/10b981?text=Alex+Rivera'" alt="Alex Rivera" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-blue-500/90 text-white font-mono text-[9px] px-2.5 py-0.5 rounded-md">On Project</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Alex Rivera</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Lead Full Stack Engineer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">React, Next.js, Node.js, Distributed Cloud Systems.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Next.js</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Node</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 6+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-brands fa-github"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="engineering">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic4.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/00f3ff?text=David+Chen'" alt="David Chen" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-blue-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">Available</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">David Chen</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Senior Flutter Developer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Cross-platform iOS & Android mobile architecture.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Flutter</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Dart</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 5+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-brands fa-github"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="ai">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic5.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/ec4899?text=Elena+Rostova'" alt="Elena Rostova" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-purple-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">AI Specialist</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Dr. Elena Rostova</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Lead AI / ML Engineer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Deep learning, Neural Models, OpenAI & PyTorch pipelines.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">PyTorch</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Python</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 8+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-graduation-cap"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="security">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic6.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/ef4444?text=Marcus+Vance'" alt="Marcus Vance" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-red-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">SecOps</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Marcus Vance</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Cybersecurity Engineer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Zero-trust, penetration auditing, SOC2 compliance infrastructure.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">ZeroTrust</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Linux</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 6+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-shield"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 7 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="design">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic7.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/f59e0b?text=Sophia+Ngao'" alt="Sophia Ngao" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-pink-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">UI/UX</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Sophia Ngao</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Lead UI/UX Designer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Figma prototyping, design system architecture, futuristic glass aesthetics.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Figma</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Framer</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 5+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-brands fa-dribbble"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 8 -->
+                <div class="team-card glass-panel rounded-2xl p-5 border border-slate-800 flex flex-col justify-between" data-dept="security">
+                    <div>
+                        <div class="relative mb-4">
+                            <img src="pic8.jpg" onerror="this.src='https://placehold.co/400x400/0f172a/0284c7?text=Tariq+Hassan'" alt="Tariq Hassan" class="w-full h-48 object-cover rounded-xl">
+                            <span class="absolute bottom-2 left-2 bg-blue-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-md">DevOps</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Tariq Hassan</h3>
+                        <p class="text-xs text-blue-400 font-mono mb-2">Senior DevOps & Cloud Engineer</p>
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">AWS, Docker, Kubernetes, CI/CD automated deployment pipelines.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1 mb-3">
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">Docker</span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">AWS</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                            <span>Exp: 6+ Yrs</span>
+                            <span class="text-slate-500"><i class="fa-brands fa-aws"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="stack" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-amber-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-amber-500/20">Technology Arsenal</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Modern Tech Stack Hub</h2>
+                <p class="text-slate-400 text-sm sm:text-base">We leverage cutting-edge programming languages, frameworks, AI libraries, and cloud platforms.</p>
+            </div>
+
+            <!-- Tech Badges Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-html5 text-orange-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">HTML5 & CSS3</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Semantic Web</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">JavaScript</div>
+                        <div class="text-[10px] text-slate-400 font-mono">ES6+ Core</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-code text-blue-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">TypeScript</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Strong Typing</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-react text-cyan-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">React & Next.js</div>
+                        <div class="text-[10px] text-slate-400 font-mono">SSR & SPA</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-node-js text-emerald-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Node & Express</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Backend API</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-python text-yellow-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Python</div>
+                        <div class="text-[10px] text-slate-400 font-mono">AI & Backend</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-bolt text-teal-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">FastAPI & Django</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Python Frameworks</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-flutter text-cyan-300 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Flutter & Dart</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Cross-Platform</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-java text-red-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Java & Kotlin</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Android Native</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-swift text-orange-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Swift</div>
+                        <div class="text-[10px] text-slate-400 font-mono">iOS Native</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-database text-emerald-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">PostgreSQL & Mongo</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Relational & NoSQL</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-docker text-blue-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Docker & K8s</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Containers</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-aws text-amber-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">AWS & Cloud</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Multi-Cloud Host</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-brands fa-git-alt text-red-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Git & GitHub</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Version Control</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-brain text-purple-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">PyTorch & TF</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Deep Learning</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-robot text-teal-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">OpenAI APIs</div>
+                        <div class="text-[10px] text-slate-400 font-mono">LLM Integrations</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-fire text-amber-500 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Firebase</div>
+                        <div class="text-[10px] text-slate-400 font-mono">Realtime DB</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 rounded-xl border border-slate-800 flex items-center gap-3">
+                    <i class="fa-solid fa-shield text-emerald-400 text-2xl"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">Cyber Security</div>
+                        <div class="text-[10px] text-slate-400 font-mono">SOC2 Auditing</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="careers" class="py-24 relative z-10 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-purple-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-purple-500/20">Join Our Team</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Career Opportunities</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Work with Faisy Khan and our global engineering team to engineer next-generation artificial intelligence and software products.</p>
+            </div>
+
+            <!-- Job Listings Accordion / List -->
+            <div class="space-y-4 max-w-4xl mx-auto">
+                
+                <!-- Job 1 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg font-bold text-white">Senior AI / Machine Learning Engineer</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-purple-500/20 text-purple-300">Full-Time</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Remote / Hybrid • Experience: 4+ Years • Stack: Python, PyTorch, LangChain, FastAPI</p>
+                    </div>
+                    <button onclick="applyJobModal('Senior AI Engineer')" class="px-5 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold text-xs font-mono transition-all self-start md:self-auto">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg font-bold text-white">Senior Flutter Developer</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-teal-500/20 text-teal-300">Full-Time</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Remote • Experience: 3+ Years • Stack: Flutter, Dart, Clean Architecture, REST</p>
+                    </div>
+                    <button onclick="applyJobModal('Senior Flutter Developer')" class="px-5 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold text-xs font-mono transition-all self-start md:self-auto">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg font-bold text-white">Full Stack Next.js & Node Developer</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-blue-500/20 text-blue-300">Full-Time</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Remote • Experience: 3+ Years • Stack: React, Next.js, TypeScript, PostgreSQL</p>
+                    </div>
+                    <button onclick="applyJobModal('Full Stack Next.js Developer')" class="px-5 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold text-xs font-mono transition-all self-start md:self-auto">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg font-bold text-white">Cybersecurity & Cloud Systems Engineer</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-red-500/20 text-red-300">Full-Time</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Remote • Experience: 4+ Years • Stack: AWS, Docker, Zero Trust, Auditing</p>
+                    </div>
+                    <button onclick="applyJobModal('Cybersecurity & Cloud Engineer')" class="px-5 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold text-xs font-mono transition-all self-start md:self-auto">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Job 5 -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 class="text-lg font-bold text-white">Junior Software Engineer (Python / Web)</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-300">Junior Level</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">Remote / Hybrid • Mentorship Provided • Strong CS Fundamentals</p>
+                    </div>
+                    <button onclick="applyJobModal('Junior Software Engineer')" class="px-5 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white font-semibold text-xs font-mono transition-all self-start md:self-auto">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-emerald-500/20">Data & Performance</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Enterprise Scale Statistics</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Quantifiable metric performance and company growth trajectory.</p>
+            </div>
+
+            <!-- Animated Counters Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                
+                <div class="glass-panel p-6 rounded-2xl text-center border border-slate-800">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-blue-400 font-mono mb-1" id="counter-projects">50+</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Projects Completed</div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl text-center border border-slate-800">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-purple-400 font-mono mb-1" id="counter-active">14</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Active Deployments</div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl text-center border border-slate-800">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono mb-1" id="counter-clients">99%</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Client Satisfaction</div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl text-center border border-slate-800">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 font-mono mb-1" id="counter-valuation">$300K+</div>
+                    <div class="text-xs text-slate-400 uppercase font-mono tracking-wider">Valuation Benchmark</div>
+                </div>
+
+            </div>
+
+            <!-- Chart.js Graph Canvas Card -->
+            <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-blue-400"></i>
+                            FAISY TECH Infrastructure & Code Index Trajectory
+                        </h3>
+                        <p class="text-xs text-slate-400">System throughput & cloud capability index metric across quarters</p>
+                    </div>
+                    <span class="text-xs font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1 rounded-full self-start">Quarterly Growth</span>
+                </div>
+
+                <div class="h-64 sm:h-80 w-full">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="blog" class="py-24 relative z-10 bg-slate-950/60 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-cyan-500/20">Knowledge & Insights</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Engineering Blog</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Technical articles, AI research, software design patterns, and founder reflections.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Article 1 (pic3.jpg) -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="pic3.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/3b82f6?text=AI+Architecture'" alt="AI Architecture Blog" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <div class="text-[10px] font-mono text-blue-400 flex items-center gap-2">
+                                <span>ARTIFICIAL INTELLIGENCE</span> • <span>5 MIN READ</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">Architecting Scalable LLM Pipelines for Enterprise</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">How FAISY TECH structures low-latency vector indexes and fallback models for high throughput.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-800/60 mt-4 text-xs font-mono text-slate-400 flex items-center justify-between">
+                        <span>By Faisy Khan</span>
+                        <a href="#blog" class="text-blue-400 hover:underline flex items-center gap-1">Read Post <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+
+                <!-- Article 2 (pic4.jpg) -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="pic4.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/10b981?text=Flutter+Performance'" alt="Flutter Blog" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <div class="text-[10px] font-mono text-emerald-400 flex items-center gap-2">
+                                <span>MOBILE DEV</span> • <span>7 MIN READ</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">60 FPS Flutter Apps: State Management Best Practices</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Deep dive into memory optimizations, widget tree repaints, and smooth animations in Flutter 3.x.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-800/60 mt-4 text-xs font-mono text-slate-400 flex items-center justify-between">
+                        <span>By David Chen</span>
+                        <a href="#blog" class="text-blue-400 hover:underline flex items-center gap-1">Read Post <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+
+                <!-- Article 3 (pic5.jpg) -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="pic5.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/a855f7?text=Zero+Trust+Security'" alt="Cybersecurity Blog" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <div class="text-[10px] font-mono text-purple-400 flex items-center gap-2">
+                                <span>CYBERSECURITY</span> • <span>6 MIN READ</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">Implementing Zero-Trust Security in Modern Microservices</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed">Eliminating implicit trust models with mTLS, short-lived tokens, and automated policy checks.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-800/60 mt-4 text-xs font-mono text-slate-400 flex items-center justify-between">
+                        <span>By Marcus Vance</span>
+                        <a href="#blog" class="text-blue-400 hover:underline flex items-center gap-1">Read Post <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-blue-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-blue-500/20">Clarifications</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Frequently Asked Questions</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Everything you need to know about engaging FAISY TECH for your engineering needs.</p>
+            </div>
+
+            <div class="space-y-4">
+                
+                <!-- FAQ 1 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">Who leads software engineering and project design at FAISY TECH?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-plus text-blue-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-content-1" class="hidden px-6 pb-6 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+                        FAISY TECH is founded and led by Chief Executive Faisy Khan, who oversees software architecture, technological direction, and quality assurance alongside a full senior engineering team.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">What technology stacks does FAISY TECH specialize in?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-plus text-blue-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-content-2" class="hidden px-6 pb-6 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+                        Our core tech stack includes Python (FastAPI, Django, PyTorch), JavaScript/TypeScript (React, Next.js, Node.js), Flutter & Dart for cross-platform apps, Java/Kotlin, Swift, AWS/Docker cloud infrastructure, and OpenAI LLM API integrations.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">How can I initiate a new custom software or AI project?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-plus text-blue-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-content-3" class="hidden px-6 pb-6 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+                        You can reach out directly via our contact form, email Founder Faisy Khan directly, or open a conversation on WhatsApp via the floating action button. We offer initial technical consultations to scope requirements and project milestones.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+                    <button onclick="toggleFaq(4)" class="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-bold text-white text-base">Does FAISY TECH offer ongoing software maintenance and SLA support?</span>
+                        <i id="faq-icon-4" class="fa-solid fa-plus text-blue-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-content-4" class="hidden px-6 pb-6 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-4">
+                        Yes, we provide 24/7 post-deployment maintenance contracts with guaranteed 99.9% system uptime, security patching, cloud monitoring, and dedicated developer support.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="legal" class="py-24 relative z-10 bg-slate-950/80 border-t border-slate-800/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- Privacy Policy Container -->
+            <div class="glass-panel p-8 rounded-3xl border border-slate-800 space-y-4" id="privacy-policy">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-2xl text-blue-400"></i>
+                    <h2 class="text-2xl font-bold text-white">Privacy Policy</h2>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    FAISY TECH ("we", "us", or "our"), founded by Faisy Khan, respects visitor privacy and handles information responsibly. This Privacy Policy details how we handle user contact inquiries, analytical cookies, and communication data across our platform.
+                </p>
+                <div class="text-xs text-slate-400 space-y-2 font-mono bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                    <div>1. Data Control: Visitors control all information submitted through contact forms.</div>
+                    <div>2. Security Measures: We employ industry-standard SSL encryption and zero-trust safeguards.</div>
+                    <div>3. Analytics: Minimal telemetry is collected strictly to improve page load speed and site usability.</div>
+                    <div>4. Contact Direct: Questions regarding privacy can be directed to CEO Faisy Khan via email.</div>
+                </div>
+            </div>
+
+            <!-- Terms of Service Container -->
+            <div class="glass-panel p-8 rounded-3xl border border-slate-800 space-y-4" id="terms-of-service">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-contract text-2xl text-purple-400"></i>
+                    <h2 class="text-2xl font-bold text-white">Terms of Service</h2>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    By accessing or utilizing the FAISY TECH website and technical services, you agree to comply with our Terms of Service. All software designs, logos, brand elements, and codebase visualizers are intellectual property of FAISY TECH.
+                </p>
+                <div class="text-xs text-slate-400 space-y-2 font-mono bg-slate-950/60 p-4 rounded-xl border border-slate-800/80">
+                    <div>1. Acceptable Use: Users agree not to reverse engineer or disrupt digital systems.</div>
+                    <div>2. Intellectual Property: Custom software artifacts remain under FAISY TECH copyright until client transfer agreements are finalized.</div>
+                    <div>3. Limitation of Liability: FAISY TECH provides platform previews "as-is" with guaranteed SLAs for active contract clients.</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative z-10 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-blue-400 uppercase tracking-widest px-3 py-1 rounded-full glass-panel border border-blue-500/20">Initiate Collaboration</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Get In Touch With FAISY TECH</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Ready to engineer your next AI, Web, Mobile, or Cybersecurity solution? Connect with us directly.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Direct Clickable Contact Cards (Email & WhatsApp Icons) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Direct Email Action Card -->
+                    <a href="mailto:faisykhan1122@gmail.com" class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-blue-500 flex items-center gap-5 transition-all group">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-mono">Official Direct Email</div>
+                            <div class="text-base font-bold text-white group-hover:text-blue-400 transition-colors">Click to Email CEO</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Response Time: Under 2 Hours</div>
+                        </div>
+                    </a>
+
+                    <!-- Direct WhatsApp Action Card -->
+                    <a href="https://wa.me/923465586643" target="_blank" class="glass-panel p-6 rounded-2xl border border-slate-800 hover:border-emerald-500 flex items-center gap-5 transition-all group">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-mono">Instant WhatsApp Channel</div>
+                            <div class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">Click to Open WhatsApp</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Available for live technical chat</div>
+                        </div>
+                    </a>
+
+                    <!-- Headquarters Info Card -->
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-3">
+                        <div class="text-xs text-slate-400 font-mono uppercase tracking-wider">Enterprise Headquarters</div>
+                        <div class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-building text-blue-400"></i> FAISY TECH Operations
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Global Distributed Remote Team with Centralized Executive Leadership under Founder Faisy Khan.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="glass-panel p-8 rounded-3xl border border-slate-800 space-y-6">
+                        <h3 class="text-xl font-bold text-white">Send A Message</h3>
+                        
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-300 mb-1">Your Name *</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-300 mb-1">Your Email Address *</label>
+                                    <input type="email" required placeholder="john@company.com" class="w-full bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-300 mb-1">Interested Service</label>
+                                    <select class="w-full bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+                                        <option>AI Solutions & Machine Learning</option>
+                                        <option>Custom Software Development</option>
+                                        <option>Flutter & Mobile App Development</option>
+                                        <option>Web Development & Next.js</option>
+                                        <option>Cybersecurity & Cloud Solutions</option>
+                                        <option>Other Consultation</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-300 mb-1">Estimated Budget</label>
+                                    <select class="w-full bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+                                        <option>$1,000 - $5,000</option>
+                                        <option>$5,000 - $20,000</option>
+                                        <option>$20,000 - $50,000+</option>
+                                        <option>Enterprise Contract</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-slate-300 mb-1">Project Details / Requirements *</label>
+                                <textarea rows="4" required placeholder="Describe your project goals, timelines, and technical needs..." class="w-full bg-slate-900/80 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-xs font-mono tracking-wider uppercase hover:shadow-lg hover:shadow-blue-600/30 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Encrypted Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-16 relative z-10 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                
+                <!-- Brand Column -->
+                <div class="col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 to-purple-600 p-0.5">
+                            <div class="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center">
+                                <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 text-sm">F</span>
+                            </div>
+                        </div>
+                        <span class="font-black text-lg tracking-tight text-white">FAISY TECH</span>
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+                        Building the Future with AI, Software & Innovation. Enterprise tech solutions founded by Faisy Khan.
+                    </p>
+                    <div class="flex space-x-3 pt-2">
+                        <a href="mailto:faisykhan1122@gmail.com" class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:border-blue-500 transition-all"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://wa.me/923465586643" target="_blank" class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:border-emerald-500 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#home" class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-slate-300 hover:text-white hover:border-purple-500 transition-all"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Navigation -->
+                <div class="space-y-3">
+                    <div class="font-bold text-white font-mono uppercase text-[11px] tracking-wider">Navigation</div>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">About Founder</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#projects" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="#team" class="hover:text-white transition-colors">Team Structure</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Technologies -->
+                <div class="space-y-3">
+                    <div class="font-bold text-white font-mono uppercase text-[11px] tracking-wider">Technologies</div>
+                    <ul class="space-y-2">
+                        <li><a href="#stack" class="hover:text-white transition-colors">Artificial Intelligence</a></li>
+                        <li><a href="#stack" class="hover:text-white transition-colors">Flutter Development</a></li>
+                        <li><a href="#stack" class="hover:text-white transition-colors">Python & FastAPI</a></li>
+                        <li><a href="#stack" class="hover:text-white transition-colors">React & Next.js</a></li>
+                        <li><a href="#stack" class="hover:text-white transition-colors">Cybersecurity</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Legal & Contact -->
+                <div class="space-y-3">
+                    <div class="font-bold text-white font-mono uppercase text-[11px] tracking-wider">Legal & Info</div>
+                    <ul class="space-y-2">
+                        <li><a href="#privacy-policy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#terms-of-service" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#careers" class="hover:text-white transition-colors">Careers Hiring</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Form</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Back to Top -->
+            <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-[11px] text-slate-500 font-mono">
+                    © 2026 FAISY TECH. All Rights Reserved. Founded by Faisy Khan.
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Global Edge Operational
+                    </span>
+                    <button onclick="scrollToTop()" class="p-2.5 rounded-xl glass-panel text-slate-300 hover:text-white hover:border-blue-500 transition-all" title="Back to Top">
+                        <i class="fa-solid fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923465586643" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-xl shadow-emerald-500/30 hover:scale-110 active:scale-95 transition-all group" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-full mr-3 bg-slate-900 text-white text-xs font-mono px-3 py-1.5 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap border border-slate-800">
+            Chat with FAISY TECH
+        </span>
+    </a>
+
+    <div id="search-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-start justify-center pt-20 px-4">
+        <div class="glass-panel w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-magnifying-glass text-slate-400 text-lg"></i>
+                <input type="text" id="search-input" onkeyup="handleGlobalSearch()" placeholder="Search services, projects, team members, careers..." class="w-full bg-transparent text-white text-sm focus:outline-none font-mono">
+                <button onclick="toggleSearchModal()" class="text-xs font-mono bg-slate-800 text-slate-400 px-2 py-1 rounded">ESC</button>
+            </div>
+            <div id="search-results" class="p-4 max-h-80 overflow-y-auto space-y-2 text-xs text-slate-300 font-mono">
+                <div class="text-slate-500 italic">Type to search FAISY TECH architecture index...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="action-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-lg rounded-3xl border border-slate-700 p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold text-white font-mono" id="modal-title">Action Request</h3>
+                <button onclick="closeActionModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="modal-body" class="text-xs text-slate-300 leading-relaxed space-y-3">
+                <p>Connecting to FAISY TECH deployment server...</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800 flex justify-end">
+                <button onclick="closeActionModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-mono text-xs">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('opacity-0');
+                setTimeout(() => preloader.style.display = 'none', 700);
+            }, 800);
+
+            initChart();
+            initParticles();
+        });
+
+        // Dark / Light Theme Switching
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-sun';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        // Mobile Drawer Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Scroll To Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Global Search Modal
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                toggleSearchModal();
+            }
+            if (e.key === 'Escape') {
+                document.getElementById('search-modal').classList.add('hidden');
+                closeActionModal();
+            }
+        });
+
+        function handleGlobalSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+            if (!query) {
+                resultsContainer.innerHTML = '<div class="text-slate-500 italic">Type to search FAISY TECH architecture index...</div>';
+                return;
+            }
+
+            const items = [
+                { name: 'AetherAI Neural Engine', type: 'Project', link: '#projects' },
+                { name: 'OmniBank Global Portal', type: 'Project', link: '#projects' },
+                { name: 'Custom Software Development', type: 'Service', link: '#services' },
+                { name: 'Flutter Development', type: 'Service', link: '#services' },
+                { name: 'Faisy Khan (Founder & CEO)', type: 'Leadership', link: '#about' },
+                { name: 'Senior AI / ML Engineer', type: 'Career', link: '#careers' },
+                { name: 'Cybersecurity Audit', type: 'Service', link: '#services' }
+            ];
+
+            const filtered = items.filter(i => i.name.toLowerCase().includes(query) || i.type.toLowerCase().includes(query));
+            if (filtered.length === 0) {
+                resultsContainer.innerHTML = '<div class="text-slate-500">No matching indexed items found.</div>';
+            } else {
+                resultsContainer.innerHTML = filtered.map(item => `
+                    <a href="${item.link}" onclick="toggleSearchModal()" class="block p-2 rounded-lg bg-slate-900/80 hover:bg-blue-600/20 hover:text-white transition-colors flex justify-between items-center">
+                        <span>${item.name}</span>
+                        <span class="text-[9px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">${item.type}</span>
+                    </a>
+                `).join('');
+            }
+        }
+
+        // FAQ Toggle
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            content.classList.toggle('hidden');
+            if (content.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-plus text-blue-400 transition-transform';
+            } else {
+                icon.className = 'fa-solid fa-minus text-blue-400 transition-transform';
+            }
+        }
+
+        // Project Filters
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const btns = document.querySelectorAll('.project-filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('border-blue-500', 'text-white', 'bg-blue-500/20'));
+            event.target.classList.add('border-blue-500', 'text-white', 'bg-blue-500/20');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Team Filters
+        function filterTeam(dept) {
+            const cards = document.querySelectorAll('.team-card');
+            const btns = document.querySelectorAll('.team-filter-btn');
+
+            btns.forEach(btn => btn.classList.remove('border-blue-500', 'text-white', 'bg-blue-500/20'));
+            event.target.classList.add('border-blue-500', 'text-white', 'bg-blue-500/20');
+
+            cards.forEach(card => {
+                if (dept === 'all' || card.getAttribute('data-dept') === dept) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Contact Form Handling
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for contacting FAISY TECH. Your encrypted message has been routed directly to Founder Faisy Khan. Our technical team will reach back out via email/WhatsApp shortly.');
+            document.getElementById('contact-form').reset();
+        }
+
+        // Action Modal
+        function openDemoModal(title) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = `
+                <p class="font-bold text-white">Live Sandbox Demonstration</p>
+                <p>Interactive demonstration mode initialized for <span class="text-blue-400 font-mono">${title}</span>.</p>
+                <div class="p-3 bg-slate-900 rounded-xl font-mono text-[11px] text-emerald-400 border border-slate-800">
+                    [SYSTEM OK] Sandbox container loaded. Authentication token verified.
+                </div>
+            `;
+            document.getElementById('action-modal').classList.remove('hidden');
+        }
+
+        function applyJobModal(position) {
+            document.getElementById('modal-title').innerText = `Apply: ${position}`;
+            document.getElementById('modal-body').innerHTML = `
+                <p>To apply for <span class="text-blue-400 font-bold">${position}</span>, please send your resume and GitHub profile directly to Founder Faisy Khan or connect via WhatsApp.</p>
+                <div class="flex flex-col gap-2 pt-2">
+                    <a href="mailto:faisykhan1122@gmail.com?subject=Application for ${position}" class="p-3 rounded-xl bg-blue-600/20 text-blue-400 font-mono text-center hover:bg-blue-600 hover:text-white transition-all">
+                        <i class="fa-solid fa-envelope mr-2"></i> Apply via Direct Email
+                    </a>
+                    <a href="https://wa.me/923465586643" target="_blank" class="p-3 rounded-xl bg-emerald-600/20 text-emerald-400 font-mono text-center hover:bg-emerald-600 hover:text-white transition-all">
+                        <i class="fa-brands fa-whatsapp mr-2"></i> Apply via WhatsApp
+                    </a>
+                </div>
+            `;
+            document.getElementById('action-modal').classList.remove('hidden');
+        }
+
+        function closeActionModal() {
+            document.getElementById('action-modal').classList.add('hidden');
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026'],
+                    datasets: [{
+                        label: 'FAISY TECH Infrastructure & Code Index',
+                        data: [12000, 28000, 45000, 89000, 190000, 300000],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#00f3ff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } }
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } }
+                    }
+                }
+            });
+        }
+
+        function initParticles() {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = Array.from({ length: 45 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 1.5 + 1
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.3)';
+                ctx.strokeStyle = 'rgba(59, 130, 246, 0.05)';
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 140) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+    </script>
+</body>
+</html>
